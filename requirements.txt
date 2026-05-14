@@ -1,0 +1,22 @@
+# Data
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.4.2
+xgboost==2.0.3
+imbalanced-learn==0.12.3
+
+# API
+fastapi==0.111.0
+uvicorn==0.30.6
+pydantic==2.9
+
+# Database
+sqlalchemy==2.0.30
+psycopg2-binary==2.9.9
+
+# Orchestration
+prefect==3.4.0
+
+# Utilities
+joblib==1.4.2
+python-dotenv==1.0.1

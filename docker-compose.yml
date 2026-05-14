@@ -1,0 +1,30 @@
+services:
+
+  db:
+    image: postgres:16-alpine
+    container_name: credit_risk_db
+    restart: always
+    environment:
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB:       credit_risk
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: credit_risk_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/credit_risk
+    depends_on:
+      - db
+    volumes:
+      - ./models:/app/models   # so retrained models are picked up without rebuild
+
+volumes:
+  postgres_data:
